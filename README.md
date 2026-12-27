@@ -1,0 +1,1 @@
+I've built the AURELIA — Fine Jewellery Atelier & Virtual Try-On web application and started a local server. I'm now running an automated browser walkthrough to verify the layout, product photography, Virtual Try-On & skin-tone studio, bespoke atelier tools, and multi-step dummy payment checkout before wrapping up.
