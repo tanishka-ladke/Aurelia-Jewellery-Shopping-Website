@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Fine Jewellery Atelier & Virtual Try-On</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Live Bullion Rate Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <div class="ticker-rates" id="tickerRates"></div>
+      <div class="ticker-promo">
+        Festive Offer: Use <code id="promoCodeChip" title="Click to copy">FESTIVE10</code> for 10% off
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Aurelia Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polygon points="18,3 31,13 18,33 5,13"/>
+          <polyline points="5,13 31,13"/>
+          <polyline points="11,13 18,3 25,13"/>
+          <polyline points="11,13 18,33 25,13"/>
+        </svg>
+        <span>AURELIA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#collections" class="nav-link">Shop All</a>
+        <a href="#tryon" class="nav-link nav-link--highlight">✦ Virtual Try-On</a>
+        <a href="#atelier" class="nav-link">Atelier Tools</a>
+        <a href="#stories" class="nav-link">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search Jewellery" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="openOrdersModal()" aria-label="Order History" title="Orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="openWishlistDrawer()" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishBadge" data-count="0"></span>
+        </button>
+        <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Shopping Bag" title="Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge-count" id="cartBadge" data-count="0"></span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-bar-panel" id="searchPanel">
+      <div class="search-bar-inner">
+        <div class="search-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search rings, mangalsutra, rose gold, emerald, bridal...">
+        </div>
+        <button type="button" class="btn btn--sm btn--outline" id="clearSearchBtn">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#categories" onclick="document.getElementById('mobileNav').classList.remove('open')">Categories</a>
+      <a href="#collections" onclick="document.getElementById('mobileNav').classList.remove('open')">Shop All</a>
+      <a href="#tryon" onclick="document.getElementById('mobileNav').classList.remove('open')" style="color:var(--gold-deep);font-weight:700;">✦ Virtual Try-On Studio</a>
+      <a href="#atelier" onclick="document.getElementById('mobileNav').classList.remove('open')">Engraving & Ring Sizer</a>
+      <a href="#stories" onclick="document.getElementById('mobileNav').classList.remove('open')">Reviews</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow--light">BIS Hallmarked Fine Jewellery Atelier</span>
+          <h1 class="hero-title">Crafted to match <em>your</em> skin, story &amp; sparkle.</h1>
+          <p class="hero-desc">
+            Discover heirloom 22K gold mangalsutras, modern diamond rings, layered necklaces, heritage jhumkas, and tennis bracelets. Preview every piece on your exact skin tone or live photo before you order.
+          </p>
+          <div class="hero-ctas">
+            <a href="#tryon" class="btn btn--gold btn--lg">✦ Launch Virtual Try-On</a>
+            <a href="#collections" class="btn btn--outline-light btn--lg">Explore Collections</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>100%</strong><span>BIS Hallmarked Purity</span></div>
+            <div class="hero-stat"><strong>6 Tones</strong><span>Skin-Match Studio</span></div>
+            <div class="hero-stat"><strong>Free</strong><span>Custom Engraving</span></div>
+          </div>
+        </div>
+
+        <div class="hero-mosaic" aria-label="Featured jewellery showcase">
+          <div class="mosaic-tile t1" onclick="TryOnStudio.selectProduct('aurelia-n2', true)">
+            <img src="assets/images/necklace_kundan.jpg" alt="Maharani Kundan Polki Choker">
+            <span>Necklaces · Bridal</span>
+          </div>
+          <div class="mosaic-tile t2" onclick="TryOnStudio.selectProduct('aurelia-r1', true)">
+            <img src="assets/images/ring_solitaire.jpg" alt="Celeste Solitaire Diamond Ring">
+            <span>Rings</span>
+          </div>
+          <div class="mosaic-tile t3" onclick="TryOnStudio.selectProduct('aurelia-e1', true)">
+            <img src="assets/images/earring_jhumka.jpg" alt="Meera Heritage Jhumkas">
+            <span>Earrings</span>
+          </div>
+          <div class="mosaic-tile t4" onclick="TryOnStudio.selectProduct('aurelia-b2', true)">
+            <img src="assets/images/bracelet_tennis.jpg" alt="Aurore Rose Tennis Bracelet">
+            <span>Bracelets</span>
+          </div>
+          <div class="mosaic-tile t5" onclick="TryOnStudio.selectProduct('aurelia-m1', true)">
+            <img src="assets/images/mangalsutra_floral.jpg" alt="Kalyani Floral Diamond Mangalsutra">
+            <span>Mangalsutras</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">✦</div>
+          <div><strong>Live Bullion Pricing</strong><span>Transparent weight &amp; making breakup</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">◈</div>
+          <div><strong>Virtual Try-On Studio</strong><span>Skin-tone, photo &amp; live camera</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">↺</div>
+          <div><strong>30-Day Easy Returns</strong><span>Lifetime gold exchange promise</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🛡</div>
+          <div><strong>Insured Delivery</strong><span>Armored packaging with certificate</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Signature Silhouettes</span>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">From sacred everyday mangalsutras to statement bridal chokers, explore all five curated fine jewellery houses.</p>
+          </div>
+          <a href="#collections" class="btn btn--outline">View All 15 Designs →</a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Virtual Try-On & Skin-Tone Studio -->
+    <section class="section tryon-section" id="tryon">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow--light">Interactive Fitting Room</span>
+            <h2 class="section-title">Virtual Try-On &amp; Skin-Tone Matcher</h2>
+            <p class="section-subtitle">Pick your skin tone &amp; undertone, switch lighting moods, upload your photo, or turn on your live camera to drag, resize, and rotate any jewellery piece on you.</p>
+          </div>
+        </div>
+
+        <div class="tryon-layout">
+          <!-- Left: Interactive Viewport -->
+          <div class="tryon-stage-card">
+            <div class="tryon-mode-tabs">
+              <button type="button" class="mode-tab active" data-mode="model">Skin-Tone Model</button>
+              <button type="button" class="mode-tab" data-mode="upload">Upload Photo</button>
+              <button type="button" class="mode-tab" data-mode="camera">Live Camera</button>
+            </div>
+
+            <div class="tryon-viewport" id="tryonViewport">
+              <canvas id="tryonModelCanvas"></canvas>
+              <img id="tryonUserPhoto" alt="Uploaded try-on photo">
+              <video id="tryonVideo" autoplay playsinline muted></video>
+
+              <div class="jewellery-overlay-item" id="jewelleryOverlay" title="Drag to reposition"></div>
+              <div class="lighting-layer daylight" id="lightingLayer"></div>
+
+              <div class="overlay-hint-pill">✥ Drag jewellery to fit</div>
+              <div class="lighting-pills" aria-label="Lighting mode">
+                <button type="button" class="light-btn active" data-light="daylight">Day</button>
+                <button type="button" class="light-btn" data-light="golden">Warm</button>
+                <button type="button" class="light-btn" data-light="candle">Evening</button>
+              </div>
+
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <p id="camPlaceholderMsg" style="max-width:340px;font-size:0.9rem;color:#E7DDD0;"></p>
+                <button type="button" class="btn btn--gold btn--sm" id="placeholderUploadBtn">Upload Your Photo</button>
+              </div>
+              <input type="file" id="tryonFileInput" accept="image/*" hidden>
+            </div>
+
+            <div class="stage-toolbar">
+              <div class="slider-group">
+                <label class="mini-slider">Size <input type="range" id="tryonScale" min="0.45" max="1.9" step="0.02" value="1"></label>
+                <label class="mini-slider">Angle <input type="range" id="tryonRotate" min="-45" max="45" step="1" value="0"></label>
+                <label class="mini-slider">Opacity <input type="range" id="tryonOpacity" min="0.45" max="1" step="0.02" value="0.96"></label>
+              </div>
+              <div class="stage-actions">
+                <button type="button" class="btn btn--sm btn--outline-light" id="triggerUploadBtn">Upload Photo</button>
+                <button type="button" class="btn btn--sm btn--outline-light" id="tryonResetBtn">Reset</button>
+                <button type="button" class="btn btn--sm btn--gold" id="tryonSnapshotBtn">Save Snapshot</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Skin Tone + Jewellery Picker -->
+          <div class="tryon-controls">
+            <div class="control-panel">
+              <div class="control-panel-title">
+                <span>1. Select Your Skin Tone</span>
+                <button type="button" id="applySkinFilterBtn" style="color:var(--gold-bright);text-decoration:underline;font-size:0.74rem;text-transform:none;letter-spacing:0;">Filter Shop by Tone</button>
+              </div>
+              <div class="skin-swatches" id="skinSwatches"></div>
+              <div class="undertone-row">
+                <button type="button" class="undertone-btn" data-undertone="cool">Cool Undertone</button>
+                <button type="button" class="undertone-btn" data-undertone="neutral">Neutral</button>
+                <button type="button" class="undertone-btn active" data-undertone="warm">Warm Undertone</button>
+              </div>
+              <div class="skin-advice-box" id="skinAdviceBox"></div>
+            </div>
+
+            <div class="control-panel">
+              <div class="control-panel-title"><span>2. Choose Jewellery &amp; Finish</span></div>
+              <div class="tryon-cat-pills">
+                <button type="button" class="tryon-cat-btn active" data-cat="all">All</button>
+                <button type="button" class="tryon-cat-btn" data-cat="mangalsutra">Mangalsutra</button>
+                <button type="button" class="tryon-cat-btn" data-cat="necklace">Necklace</button>
+                <button type="button" class="tryon-cat-btn" data-cat="ring">Ring</button>
+                <button type="button" class="tryon-cat-btn" data-cat="earring">Earring</button>
+                <button type="button" class="tryon-cat-btn" data-cat="bracelet">Bracelet</button>
+              </div>
+              <div class="tryon-items-strip" id="tryonItemsStrip"></div>
+
+              <div style="margin-top:14px;">
+                <span style="font-size:0.72rem;color:var(--ink-inverse-muted);display:block;margin-bottom:6px;">Preview Metal Finish on Your Tone:</span>
+                <div class="metal-toggle-row">
+                  <button type="button" class="metal-chip active" data-metal="original"><i style="background:linear-gradient(135deg,#F0D48B,#B0853A);"></i>Original</button>
+                  <button type="button" class="metal-chip" data-metal="#E2B955"><i style="background:#E2B955;"></i>Yellow Gold</button>
+                  <button type="button" class="metal-chip" data-metal="#DCA097"><i style="background:#DCA097;"></i>Rose Gold</button>
+                  <button type="button" class="metal-chip" data-metal="#D8DCE2"><i style="background:#D8DCE2;"></i>Platinum</button>
+                  <button type="button" class="metal-chip" data-metal="#BA9144"><i style="background:#BA9144;"></i>Antique</button>
+                </div>
+              </div>
+
+              <div class="tryon-selected-footer">
+                <div>
+                  <strong id="tryonSelectedName" style="display:block;font-family:var(--font-display);font-size:1.25rem;line-height:1.1;"></strong>
+                  <span id="tryonSelectedMeta" style="font-size:0.74rem;color:var(--ink-inverse-muted);"></span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <strong id="tryonSelectedPrice" style="font-size:1.05rem;color:var(--gold-bright);"></strong>
+                  <button type="button" class="btn btn--sm btn--gold" id="tryonAddToCartBtn">Add to Bag</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Product Catalog -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Vault</span>
+            <h2 class="section-title">Fine Jewellery Collection</h2>
+            <p class="section-subtitle">Click any piece for transparent per-gram gold &amp; stone breakup, save to wishlist, compare up to 3 designs, or jump straight into Virtual Try-On.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="catalog-tabs">
+            <button type="button" class="filter-pill active" data-cat="all">All Pieces</button>
+            <button type="button" class="filter-pill" data-cat="ring">Rings</button>
+            <button type="button" class="filter-pill" data-cat="necklace">Necklaces</button>
+            <button type="button" class="filter-pill" data-cat="earring">Earrings</button>
+            <button type="button" class="filter-pill" data-cat="bracelet">Bracelets</button>
+            <button type="button" class="filter-pill" data-cat="mangalsutra">Mangalsutras</button>
+          </div>
+
+          <div class="catalog-subfilters">
+            <select class="select-control" id="filterMetal" aria-label="Filter by metal">
+              <option value="all">All Metals</option>
+              <option value="22K Yellow Gold">22K Yellow Gold</option>
+              <option value="22K Antique Gold">22K Antique Gold</option>
+              <option value="18K Yellow Gold">18K Yellow Gold</option>
+              <option value="18K Rose Gold">18K Rose Gold</option>
+              <option value="18K White Gold">18K White Gold</option>
+              <option value="Platinum 950">Platinum 950</option>
+            </select>
+
+            <select class="select-control" id="filterOccasion" aria-label="Filter by occasion">
+              <option value="all">All Occasions</option>
+              <option value="Bridal">Bridal</option>
+              <option value="Festive">Festive</option>
+              <option value="Party">Party</option>
+              <option value="Office">Office</option>
+              <option value="Daily Wear">Daily Wear</option>
+            </select>
+
+            <select class="select-control" id="filterSort" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Best Rated</option>
+            </select>
+
+            <span class="results-meta" id="resultsMeta">15 pieces shown</span>
+          </div>
+        </div>
+
+        <div class="skin-filter-banner" id="skinFilterBanner">
+          <span id="skinFilterText"></span>
+          <button type="button" class="btn btn--sm btn--outline" id="clearSkinFilterBtn">Show All Tones</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Unique Atelier Tools Section -->
+    <section class="section section--warm" id="atelier">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Exclusive Experiences</span>
+            <h2 class="section-title">The Aurelia Bespoke Atelier</h2>
+            <p class="section-subtitle">Go beyond browsing — design a custom engraving, measure your ring size on screen, build a discounted bridal stack, or take our 15-second style finder quiz.</p>
+          </div>
+        </div>
+
+        <div class="atelier-tabs">
+          <button type="button" class="atelier-tab active" data-panel="panelStack">✦ Mix &amp; Match Look Stacker</button>
+          <button type="button" class="atelier-tab" data-panel="panelEngrave">✎ Live Engraving Studio</button>
+          <button type="button" class="atelier-tab" data-panel="panelSizer">◎ On-Screen Ring Sizer</button>
+          <button type="button" class="atelier-tab" data-panel="panelQuiz">◈ Style &amp; Gift Finder Quiz</button>
+        </div>
+
+        <!-- 1. Stack Builder -->
+        <div class="atelier-panel active" id="panelStack">
+          <div class="split-2">
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.9rem;margin-bottom:6px;">Build Your Complete Look</h3>
+              <p style="color:var(--ink-muted);font-size:0.9rem;margin-bottom:18px;">Pair a necklace, mangalsutra, earrings, bracelet, and ring. Style <strong>3 or more pieces</strong> to unlock an instant <strong>8% Bridal &amp; Festive Bundle Privilege</strong>.</p>
+              <div class="stack-grid" id="stackSlotsGrid"></div>
+            </div>
+            <div class="stack-summary">
+              <span class="eyebrow">Your Curated Set</span>
+              <h4 style="font-family:var(--font-display);font-size:1.65rem;">Bundle Valuation</h4>
+              <div id="stackSummaryDetails" style="display:flex;flex-direction:column;gap:10px;margin:8px 0;"></div>
+              <button type="button" class="btn btn--gold btn--lg btn--block" id="addStackToCartBtn">Add Complete Look to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Custom Engraving Studio -->
+        <div class="atelier-panel" id="panelEngrave">
+          <div class="split-2">
+            <div class="engraving-preview">
+              <span style="font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-bright);">Live Laser Engraving Preview</span>
+              <div class="engrave-band" id="engraveBand">
+                <span class="engrave-text-out font-serif" id="engraveTextOut">Forever &amp; Always</span>
+              </div>
+              <span style="font-size:0.78rem;color:var(--ink-inverse-muted);">Complimentary precision engraving on rings, kadas &amp; mangalsutra clasps.</span>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.9rem;margin-bottom:14px;">Personalize Your Keepsake</h3>
+              <div class="field">
+                <label for="engraveProductSelect">Choose Eligible Piece</label>
+                <select id="engraveProductSelect"></select>
+              </div>
+              <div class="field">
+                <label for="engraveTextInput">Engraving Message (max 22 chars)</label>
+                <input id="engraveTextInput" type="text" maxlength="22" placeholder="A ♥ R · 14.02.27" value="Forever &amp; Always">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="engraveFontSelect">Calligraphy Style</label>
+                  <select id="engraveFontSelect">
+                    <option value="font-serif">Classic Serif</option>
+                    <option value="font-script">Romantic Script</option>
+                    <option value="font-modern">Modern Monogram</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="engraveMetalSelect">Metal Finish Preview</label>
+                  <select id="engraveMetalSelect">
+                    <option value="">Yellow Gold</option>
+                    <option value="rose">Rose Gold</option>
+                    <option value="platinum">Platinum 950</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn--gold btn--lg btn--block" id="engraveAddToCartBtn">Add Engraved Piece to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Ring Sizer -->
+        <div class="atelier-panel" id="panelSizer">
+          <div class="split-2">
+            <div class="sizer-stage">
+              <div class="ring-circle-guide" id="ringCircleGuide" style="width:90px;height:90px;">
+                <strong id="sizerInd">IN 12</strong>
+                <span id="sizerUs">US 6.0</span>
+              </div>
+              <div id="sizerMm" style="font-weight:700;font-size:0.9rem;color:var(--ink);">16.5 mm inner diameter</div>
+              <div class="card-calibrator" id="cardCalibrator">Credit Card Width Reference</div>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.9rem;margin-bottom:8px;">Measure Your Ring Size</h3>
+              <p style="color:var(--ink-muted);font-size:0.9rem;margin-bottom:20px;">Place an existing well-fitting ring directly over the golden circle on screen, adjust the calibration bar to match your screen DPI, then slide until the inner edge aligns.</p>
+              <div class="field">
+                <label for="ringSizeSlider">Select Ring Size</label>
+                <input type="range" id="ringSizeSlider" min="0" max="8" step="1" value="3" style="accent-color:var(--gold);padding:0;">
+              </div>
+              <div class="field">
+                <label for="calibSlider">Screen Scale Calibration (px / mm)</label>
+                <input type="range" id="calibSlider" min="3.2" max="5.6" step="0.05" value="4.2" style="accent-color:var(--gold);padding:0;">
+              </div>
+              <p style="font-size:0.8rem;color:var(--ink-subtle);">Tip: Measure at the end of the day when fingers are warm. Between two sizes? Size up by one for wider bands.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Style & Gift Finder Quiz -->
+        <div class="atelier-panel" id="panelQuiz">
+          <div class="split-2" style="align-items:start;">
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.9rem;margin-bottom:6px;">Personal Stylist Finder</h3>
+              <p style="color:var(--ink-muted);font-size:0.88rem;margin-bottom:14px;">Tell us the vibe — we’ll instantly match your top 3 fine jewellery recommendations.</p>
+
+              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-deep);">1. Occasion</strong>
+              <div class="quiz-options" style="margin-bottom:16px;">
+                <button type="button" class="quiz-option selected" data-quiz-key="occasion" data-quiz-val="Festive"><strong>Festive &amp; Wedding</strong><span>Heirloom statement glow</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="occasion" data-quiz-val="Daily Wear"><strong>Daily &amp; Minimal</strong><span>Effortless modern icons</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="occasion" data-quiz-val="Office"><strong>Workwear Chic</strong><span>Subtle refined sparkle</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="occasion" data-quiz-val="Bridal"><strong>Bridal Trousseau</strong><span>Signature heirloom edit</span></button>
+              </div>
+
+              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-deep);">2. Complexion</strong>
+              <div class="quiz-options" style="margin-bottom:16px;">
+                <button type="button" class="quiz-option" data-quiz-key="skin" data-quiz-val="porcelain"><strong>Fair / Porcelain</strong><span>Platinum &amp; rose gold shine</span></button>
+                <button type="button" class="quiz-option selected" data-quiz-key="skin" data-quiz-val="wheatish"><strong>Wheatish / Golden</strong><span>22K gold &amp; emerald pop</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="skin" data-quiz-val="olive"><strong>Olive / Medium</strong><span>Antique gold &amp; pearl</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="skin" data-quiz-val="espresso"><strong>Caramel / Deep</strong><span>Radiant gold &amp; diamonds</span></button>
+              </div>
+
+              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-deep);">3. Budget Range</strong>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option selected" data-quiz-key="budget" data-quiz-val="all"><strong>Open Budget</strong><span>Show best matches</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="budget" data-quiz-val="under80"><strong>Under ₹80,000</strong><span>Thoughtful gifting</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="budget" data-quiz-val="mid"><strong>₹80K – ₹1.6L</strong><span>Elevated milestones</span></button>
+                <button type="button" class="quiz-option" data-quiz-key="budget" data-quiz-val="luxe"><strong>₹1.6L+</strong><span>Statement heirlooms</span></button>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow">Top Personalized Picks</span>
+              <h4 style="font-family:var(--font-display);font-size:1.65rem;margin:6px 0 14px;">Curated For You</h4>
+              <div class="quiz-results-list" id="quizResults"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="stories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Client Love</span>
+            <h2 class="section-title">Worn Through Every Milestone</h2>
+          </div>
+        </div>
+        <div class="editorial-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="color:#fff;margin-bottom:12px;">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="18,3 31,13 18,33 5,13"/>
+              <polyline points="5,13 31,13"/>
+            </svg>
+            <span>AURELIA</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-inverse-muted);max-width:300px;line-height:1.6;">
+            Contemporary Indian heritage fine jewellery — crafted in hallmarked gold, ethically sourced diamonds, and designed to be virtually tried on before you cherish it forever.
+          </p>
+          <ul class="footer-contact-list" aria-label="Contact details">
+            <li>
+              <a class="footer-contact-link" href="https://instagram.com/aurelia.finejewels" target="_blank" rel="noopener noreferrer">
+                <span class="footer-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </span>
+                <span>@aurelia.finejewels</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-contact-link" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
+                <span class="footer-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <span>WhatsApp: +91 98765 43210</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-contact-link" href="mailto:concierge@aureliajewels.in">
+                <span class="footer-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <span>concierge@aureliajewels.in</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="#collections">Rings &amp; Solitaires</a></li>
+            <li><a href="#collections">Necklaces &amp; Chokers</a></li>
+            <li><a href="#collections">Heritage Earrings</a></li>
+            <li><a href="#collections">Bracelets &amp; Kadas</a></li>
+            <li><a href="#collections">Modern Mangalsutras</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Atelier Tools</h4>
+          <ul>
+            <li><a href="#tryon">Virtual Try-On Studio</a></li>
+            <li><a href="#atelier">Mix &amp; Match Stacker</a></li>
+            <li><a href="#atelier">Custom Engraving</a></li>
+            <li><a href="#atelier">On-Screen Ring Sizer</a></li>
+            <li><button type="button" onclick="openOrdersModal()">Order History</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Join Aurelia Privé</h4>
+          <p style="font-size:0.84rem;color:var(--ink-inverse-muted);">Get early bridal drops &amp; private festive vouchers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit" class="btn btn--sm btn--gold">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AURELIA Fine Jewellery Atelier. Demo e-commerce experience (dummy payments only).</span>
+        <span>Try coupons: <strong>FESTIVE10</strong> · <strong>AURELIA15</strong> · <strong>FIRST500</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Compare Floating Bar -->
+  <div class="compare-bar" id="compareBar">
+    <span id="compareBarCount" style="font-size:0.84rem;font-weight:600;"></span>
+    <button type="button" class="btn btn--sm btn--gold" onclick="openCompareModal()">Compare Now</button>
+  </div>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Shopping Bag</h3>
+      <button type="button" class="icon-btn" onclick="closeAllOverlays()" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Coupon code (FESTIVE10)">
+        <button type="button" class="btn btn--sm btn--outline" id="applyCouponBtn">Apply</button>
+      </div>
+      <div id="cartTotals" style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;"></div>
+      <button type="button" class="btn btn--gold btn--lg btn--block" id="proceedCheckoutBtn">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h3>Saved Wishlist</h3>
+      <button type="button" class="icon-btn" onclick="closeAllOverlays()" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistBody"></div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-head-rel">
+      <button type="button" class="modal-close" onclick="closeAllOverlays()" aria-label="Close">✕</button>
+      <div class="modal-scroll" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Dummy Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card--narrow modal-head-rel">
+      <button type="button" class="modal-close" onclick="closeAllOverlays()" aria-label="Close">✕</button>
+      <div class="modal-scroll" id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal" id="compareModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-head-rel">
+      <button type="button" class="modal-close" onclick="closeAllOverlays()" aria-label="Close">✕</button>
+      <div class="modal-scroll" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal" id="ordersModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card--narrow modal-head-rel">
+      <button type="button" class="modal-close" onclick="closeAllOverlays()" aria-label="Close">✕</button>
+      <div class="modal-scroll" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Classic Scripts (work cleanly over both http:// and file://) -->
+  <script src="js/data.js"></script>
+  <script src="js/tryon.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
